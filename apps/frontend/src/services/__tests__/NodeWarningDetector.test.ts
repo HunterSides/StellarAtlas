@@ -103,6 +103,22 @@ describe("NodeWarningDetector", () => {
     });
   });
 
+  describe("nodeHasHighLag", () => {
+    it("returns true when node lag is greater than 2000", () => {
+      const node = new Node("a");
+      node.lag = 2500;
+      expect(NodeWarningDetector.nodeHasHighLag(node)).toBe(true);
+    });
+
+    it("returns false when node lag is null or below threshold", () => {
+      const node = new Node("a");
+      node.lag = null;
+      expect(NodeWarningDetector.nodeHasHighLag(node)).toBe(false);
+      node.lag = 1000;
+      expect(NodeWarningDetector.nodeHasHighLag(node)).toBe(false);
+    });
+  });
+
   describe("getNodeWarningReasonsConcatenated", () => {
     it("returns empty string if node has no warnings", () => {
       const node = new Node("a");

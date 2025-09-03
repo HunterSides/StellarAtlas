@@ -30,8 +30,8 @@ export class NodeWarningDetector {
     return reasons;
   }
 
-  static nodeHasHighLag(node: Node) {
-    return node.lag && node.lag > 2000;
+  static nodeHasHighLag(node: Node): boolean {
+    return node.lag !== null && node.lag > 2000;
   }
 
   static getNodeWarningReasonsConcatenated(
