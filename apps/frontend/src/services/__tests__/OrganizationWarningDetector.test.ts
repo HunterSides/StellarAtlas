@@ -184,6 +184,55 @@ describe("OrganizationWarningDetector", () => {
       ).toEqual([]);
     });
   });
+
+  describe("organizationHasValidatorsWithHighLag", () => {
+    test("returns true if any validator has high lag", () => {
+      const { organization, validator1, network } = setupSUT();
+      validator1.lag = 3000;
+      expect(
+        OrganizationWarningDetector.organizationHasValidatorsWithHighLag(
+          organization,
+          network,
+        ),
+      ).toBeTruthy();
+
+      expect(
+        OrganizationWarningDetector.organizationHasWarnings(
+          organization,
+          network,
+        ),
+      ).toBeTruthy();
+      expect(
+        OrganizationWarningDetector.getOrganizationWarningReasons(
+          organization,
+          network,
+        ),
+      ).toEqual(["High lag validator"]);
+    });
+
+    test("returns false if no validator has high lag", () => {
+      const { organization, network } = setupSUT();
+      expect(
+        OrganizationWarningDetector.organizationHasValidatorsWithHighLag(
+          organization,
+          network,
+        ),
+      ).toBeFalsy();
+
+      expect(
+        OrganizationWarningDetector.organizationHasWarnings(
+          organization,
+          network,
+        ),
+      ).toBeFalsy();
+      expect(
+        OrganizationWarningDetector.getOrganizationWarningReasons(
+          organization,
+          network,
+        ),
+      ).toEqual([]);
+    });
+  });
   describe("Stellar.toml issue", () => {
     test("returns true if Stellar.toml issue", () => {
       const { organization, network } = setupSUT();
